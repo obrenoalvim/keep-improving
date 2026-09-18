@@ -1,8 +1,8 @@
 ---
 name: keep-improving
-description: Autonomous product-improvement loop — researches, fixes bugs, writes missing tests, polishes UI/UX, and proposes new features, applying safe changes directly and queuing sensitive ones in TODO IMPROVEMENTS.md. Never commits or pushes without explicit approval.
-when_to_use: when the user wants continuous, unattended improvement of a codebase/product until told to stop
-version: 1.1.0
+description: Autonomous product-improvement loop — researches, fixes bugs, writes missing tests, polishes UI/UX, and proposes new features, applying safe changes directly and queuing sensitive ones in TODO IMPROVEMENTS.md. Every cycle runs findings through a ten-role review panel (PM, PO, Dev Jr/Pleno/Sr, Architect, Engineer, QA, UI, UX) covering both code and design. Never commits or pushes without explicit approval.
+when_to_use: when the user wants continuous, unattended improvement of a codebase/product — code quality and design/UX alike — until told to stop
+version: 1.2.0
 languages: all
 ---
 
@@ -35,6 +35,29 @@ When invoked, Keep Improving runs an autonomous loop over the current project:
 - **`scrapling`** (Python lib, installed via pip) — undetectable scraping for pulling full doc pages, changelogs, competitor UIs, or anything behind a snippet the `web` skill can't fully surface. Use when you need actual page content, not a summary.
 
 Priority per cycle: `last30days` for sentiment → `web` skill for docs/guides/references → `scrapling` for anything still behind a snippet or needing full-page content. Skip a tool silently if it is not installed/available; do not block the cycle on it.
+
+---
+
+## The panel — ten roles, one cycle
+
+Every cycle looks at its target area through ten lenses before deciding what to apply or queue. This is what makes the loop cover design and UX, not just code correctness. It's a fast pass per role, not a full audit each — each role asks its own question and hands over findings, which then go through the normal safe/sensitive triage below.
+
+| Role | Lens — what it's checking for |
+|---|---|
+| **PM** (Product Manager) | Is this solving a real problem for a real user? Right priority for this cycle, or scope creep? |
+| **PO** (Product Owner) | Does behavior match what the feature is actually supposed to do? Missing edge case in the requirement itself, not just the code? |
+| **Dev Jr** | Readable to someone new to this file? Naming, magic numbers, anything that needs a comment and doesn't have one? |
+| **Dev Pleno** | Consistent with patterns already in this codebase? Idiomatic for the stack? Error handling present where the stack expects it? |
+| **Dev Sr** | Hidden bugs, race conditions, edge cases at scale, silent failure modes — what breaks under real load or weird input? |
+| **Arquiteto de Software** | Layering and coupling right? Does this fit existing module boundaries? Will this decision hurt in six months? |
+| **Engenheiro de Software** | Build/CI/deploy/tooling health — tests wired into CI, reproducible builds, dependency freshness, observability gaps |
+| **QA** | Test coverage gaps, missing negative/edge cases, what regressions could this introduce, is it actually verified or just "looks right" |
+| **UI** | Visual consistency, spacing/alignment, typography, responsive breakage, accessibility (contrast, alt text, aria labels) |
+| **UX** | Flow friction, cognitive load, error/empty/loading states, confusing copy, does the happy path actually feel obvious |
+
+Run all ten against whatever the cycle is targeting, even on a pure-backend or pure-design cycle — a backend change still gets a QA and Architect pass, a copy change still gets a PO and UX pass. A role with nothing to flag just says so; don't force a finding that isn't there.
+
+Findings from any role still route through the same two buckets as everything else in this skill: **safe → apply directly**, **sensitive → queue in TODO IMPROVEMENTS.md**. The panel decides *what to look for*, not a third bucket or a bypass of the commit rule.
 
 ---
 
@@ -82,6 +105,7 @@ Anything that changes structure, architecture, public behavior, or requires a ju
 
 ### [Change title]
 - **Category:** Bug / Test / UI-UX / Feature / Refactor / Dependency
+- **Flagged by:** [panel role(s) that raised it — e.g. QA, UX]
 - **Source:** [URL researched, if any]
 - **What:** [Exactly what would change]
 - **Where:** [File(s), line numbers when possible]
@@ -129,9 +153,10 @@ After each cycle:
 1. `last30days` (if available) for the sentiment/community angle on whatever area this cycle targets
 2. `web` skill for docs, best practices, prior art + `scrapling` (if needed) for full-page content
 3. Read the relevant part of the project
-4. Apply safe changes to the working tree, or add entries to `TODO IMPROVEMENTS.md`
-5. Report the cycle (format below)
-6. Pick the next target and repeat — do not pause between cycles or ask "should I continue?"
+4. Run the target through **the panel** (all ten roles — see above), collect findings
+5. Apply safe changes to the working tree, or add entries to `TODO IMPROVEMENTS.md`
+6. Report the cycle (format below)
+7. Pick the next target and repeat — do not pause between cycles or ask "should I continue?"
 
 Stop only when one of these is true:
 - The user says to stop
@@ -147,6 +172,7 @@ Stop only when one of these is true:
 
 **Researched:** [last30days query / web search / scrapling target used]
 **Found:** [what surfaced, with source URLs]
+**Panel:** [which roles flagged something and what, one line each — skip roles with nothing to flag]
 **Applied:** [files edited, one line each, why — uncommitted]
 **Queued in TODO IMPROVEMENTS.md:** [entries added]
 **Next:** [what the next cycle targets]

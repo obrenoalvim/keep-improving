@@ -8,7 +8,9 @@ Skill do Claude Code pra melhoria contínua de produto. Aponte pra um projeto e 
 
 ## O que faz
 
-Cada ciclo: pesquisa o domínio do produto, lê o código, acha o que está quebrado ou faltando, aplica o que pode com segurança, fila o resto pra revisão.
+Cada ciclo: pesquisa o domínio do produto, lê o código, passa o alvo por um painel de dez papéis, aplica o que pode com segurança, fila o resto pra revisão.
+
+**O painel:** todo ciclo olha o alvo por dez lentes — PM, PO, Dev Jr, Dev Pleno, Dev Sr, Arquiteto de Software, Engenheiro de Software, QA, UI, UX — pra código e design/UX serem revisados juntos, não só código. Cada papel tem sua pergunta própria (isso resolve problema real? tá idiomático? quebra sob carga? o estado vazio confunde?) e os achados entram no mesmo crivo seguro/sensível abaixo.
 
 **Mudança segura vai direto, sem commit:** teste faltando pra código já em produção, bug com causa única e clara, polish pequeno de UI/UX, alt text ou aria label faltando, código morto confirmado.
 

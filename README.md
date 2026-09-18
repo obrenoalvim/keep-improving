@@ -8,7 +8,9 @@ A Claude Code skill for continuous product improvement. Point it at a project an
 
 ## What it does
 
-Each cycle: researches the product's domain, reads the codebase, finds what's broken or missing, applies what it safely can, and queues the rest for review.
+Each cycle: researches the product's domain, reads the codebase, runs the target through a ten-role review panel, applies what it safely can, and queues the rest for review.
+
+**The panel:** every cycle looks at its target through ten lenses — PM, PO, Dev Jr, Dev Pleno, Dev Sr, Arquiteto de Software, Engenheiro de Software, QA, UI, UX — so code quality and design/UX get reviewed together instead of code-only. Each role has its own question (does this solve a real problem? is it idiomatic? does it break under load? is the empty state confusing?) and findings feed into the same safe/sensitive triage below.
 
 **Safe changes go in right away, uncommitted:** a missing test for shipped code, a bug with a clear single cause, small UI/UX polish, missing alt text or aria labels, confirmed dead code.
 
