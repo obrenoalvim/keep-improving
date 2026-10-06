@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="keep-improving logo">
+<title>keep-improving</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1e29"/><stop offset="1" stop-color="#0b0c11"/></linearGradient>
+<radialGradient id="gl" cx=".28" cy=".22" r=".8"><stop offset="0" stop-color="#4ADE80" stop-opacity=".30"/><stop offset="1" stop-color="#4ADE80" stop-opacity="0"/></radialGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="112" y1="96" x2="400" y2="416"><stop offset="0" stop-color="#B7F7CC"/><stop offset="1" stop-color="#4ADE80"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<rect width="512" height="512" rx="112" fill="url(#gl)"/>
+<rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="6"/>
+<path d="M139.5 213.6A124 124 0 0 1 372.5 213.6" fill="none" stroke="url(#g)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M372.5 298.4A124 124 0 0 1 139.5 298.4" fill="none" stroke="url(#g)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M412 199.2L386.2 251.2L333 228Z" fill="url(#g)" stroke="url(#g)" stroke-width="10" stroke-linejoin="round"/><path d="M100 312.8L125.8 260.8L179 284Z" fill="url(#g)" stroke="url(#g)" stroke-width="10" stroke-linejoin="round"/><path d="M256 184L306 244H276V318H236V244H206Z" fill="url(#g)" stroke="url(#g)" stroke-width="8" stroke-linejoin="round"/>
+</svg>
