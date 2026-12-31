@@ -15,6 +15,8 @@ It fixes bugs, writes missing tests, polishes UI and UX, and queues bigger ideas
 
 [What it does](#what-it-does) · [Quick start](#quick-start) · [The review panel](#the-review-panel) · [Example](#example) · [The one rule](#the-one-rule-that-matters) · [Install](#install) · [FAQ](#faq)
 
+<img src=".github/social-preview.png" alt="keep-improving: Your product improves. You approve the commit." width="860">
+
 </div>
 
 ---

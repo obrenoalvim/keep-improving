@@ -15,6 +15,8 @@ Ele corrige bugs, escreve os testes que faltam, arruma UI e UX, e fila ideias ma
 
 [O que faz](#o-que-faz) · [Início rápido](#início-rápido) · [O painel de revisão](#o-painel-de-revisão) · [Exemplo](#exemplo) · [A regra](#a-regra-que-importa) · [Instalação](#instalação) · [Perguntas frequentes](#perguntas-frequentes)
 
+<img src=".github/social-preview.png" alt="keep-improving: Your product improves. You approve the commit." width="860">
+
 </div>
 
 ---

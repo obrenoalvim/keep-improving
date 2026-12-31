@@ -15,6 +15,8 @@ Corrige bugs, escribe los tests que faltan, pule UI y UX, y deja las ideas más 
 
 [Qué hace](#qué-hace) · [Inicio rápido](#inicio-rápido) · [El panel de revisión](#el-panel-de-revisión) · [Ejemplo](#ejemplo) · [La regla](#la-regla-que-importa) · [Instalación](#instalación) · [Preguntas frecuentes](#preguntas-frecuentes)
 
+<img src=".github/social-preview.png" alt="keep-improving: Your product improves. You approve the commit." width="860">
+
 </div>
 
 ---
